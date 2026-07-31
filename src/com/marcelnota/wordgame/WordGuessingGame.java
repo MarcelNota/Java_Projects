@@ -20,12 +20,12 @@ public class WordGuessingGame {
         this.attempts = maxAttempts;
     }
 
-    public void play(){
+    public String play(){
 
         Scanner input = new Scanner(System.in);
-        boolean userHasWon = false;
 
-        while(attempts > 0 && !userHasWon){
+
+        while(attempts > 0){
             displayState();
             System.out.println("You have " + attempts + " attempts left...");
             System.out.print("Guess a letter: ");
@@ -36,7 +36,8 @@ public class WordGuessingGame {
                 System.out.println("Correct Letter");
                 if (new String(guessedLetters).equals(wordToGuess)) {
                     System.out.println("You have guessed the word! You won");
-                    userHasWon = true;
+                    return "WIN";
+
                 }
             }else{
                 System.out.println("You guessed an invalid letter!");
@@ -44,9 +45,7 @@ public class WordGuessingGame {
             }
         }
 
-        if (!userHasWon){
-            System.out.println("You are out of guesses! You lost!");
-        }
+        return "LOSS";
     }
 
     private boolean processGuess(char letter){
